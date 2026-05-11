@@ -1,0 +1,82 @@
+; Copyright Aladdin Knowledge Systems Ltd. (c) 1985 - 2008. All rights reserved.
+
+[Version]
+Signature="$Windows 95$"
+Provider=%ProviderName%
+Class=USB
+ClassGuid={36fc9e60-c465-11cf-8056-444553540000}
+; DriverVer Date is mm/dd/yyyy
+DriverVer=03/01/2008,12.0.0.0
+; Comment this line for unsigned drivers
+; CatalogFile=skeyusb.cat
+
+;--------- Disk -----------------------
+
+[SourceDisksNames]
+1 = %DiskDesc%,,,
+
+[SourceDisksFiles]
+skeyusb.sys = 1
+
+;--------- Files -----------------------
+
+[DestinationDirs]
+DefaultDestDir = 10,System32\Drivers
+main_Files_Driver = 10,System32\Drivers
+
+[main_Files_Driver]
+skeyusb.sys
+
+;--------- Manufacturer ----------------------------------
+
+[Manufacturer]
+%MfgName%=Mfg0
+
+[Mfg0]
+%DeviceDesc%=main_DDI, USB\VID_073D&PID_0000
+%DeviceDesc%=main_DDI, USB\VID_073D&PID_0025
+
+[ControlFlags]
+ExcludeFromSelect = USB\VID_073D&PID_0000
+ExcludeFromSelect = USB\VID_073D&PID_0025
+
+; --------- Windows 9X -----------------
+
+[main_DDI]
+CopyFiles=main_Files_Driver
+AddReg=main_9X_AddReg
+
+[main_9X_AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,skeyusb.sys
+HKR, "Parameters", "FastUSB", 0x00010001, 0
+HKR, "Parameters", "DelayUSB", 0x00010001, 2000
+
+; --------- Windows NT -----------------
+
+[main_DDI.NT]
+CopyFiles=main_Files_Driver
+
+[main_DDI.NT.Services]
+AddService = skeyusb, 0x00000002, main_AddService
+
+[main_AddService]
+DisplayName    = %SvcDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %10%\System32\Drivers\skeyusb.sys
+AddReg=main_NT_AddServiceReg
+
+[main_NT_AddServiceReg]
+HKR, "Parameters", "FastUSB", 0x00010001, 0
+HKR, "Parameters", "DelayUSB", 0x00010001, 2000
+
+;--------- Strings ---------------------------------------------------
+
+[Strings]
+ProviderName="Aladdin Knowledge Systems Ltd."
+MfgName="Aladdin Knowledge Systems Ltd."
+DeviceDesc="SmartKey USB"
+SvcDesc="SmartKey USB"
+DiskDesc="Install Disk"

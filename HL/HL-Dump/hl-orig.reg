@@ -1,0 +1,10 @@
+REGEDIT4
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\hardlock\Parameters]
+"IoPortAddress0"=dword:00000378
+"IoPortAddress1"=dword:00000278
+"IoPortAddress2"=dword:000003BC
+"UseUSB"=dword:00000001
+"EcpRetry"=dword:0000FFFF
+"PortAllocRetryCount"=dword:00000014
+"PortAllocFunctionality"=dword:00000003

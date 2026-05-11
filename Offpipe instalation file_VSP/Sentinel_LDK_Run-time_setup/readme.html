@@ -1,0 +1,868 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+   <style>
+h1 {
+font: normal normal bold 175%sans-serif;
+font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+color: #f7941c;
+}
+h2, {
+font: normal normal bold 150% font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;color: #f7941c;
+}
+h3, {
+font: normal normal bold 100% font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;color: #f7941c;
+}
+body, {
+font: normal normal normal smaller sans-serif;</font>
+font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+background-color: White;
+Color: Black;
+margin: 16px;
+}
+ul, {
+font: normal normal normal 100%
+font-family: "Times New Roman", Times, serif;
+list-style-type: disc
+list-style-position: outside;
+text-align: left;
+margin: 16px;
+}
+li {
+font: normal normal normal 100%
+font-family: "Times New Roman", Times, serif;
+text-align: left;
+}
+p{
+font-family: "Times New Roman", Times, serif;
+}
+pre{
+font-family: monospace;
+}
+note{
+font-family: "Times New Roman", Times, serif;
+font-size: x-small;
+}
+code {
+font-family: "Courier New", Courier, monospace;
+font-size: 98%;
+}
+a:link {
+text-decoration: none;
+}
+a:visited {
+text-decoration: none;
+}
+  </style>
+  <title>Sentinel LDK and Sentinel HASP Run-time Environment Installer
+GUI: Readme</title>
+</head>
+<body>
+<h1>Sentinel<sup>&reg;</sup>
+LDK <nobr>and Sentinel HASP<sup>&reg;</sup>
+Run-time</nobr> Environment
+Installer GUI for Windows: Readme</h1>
+<h2>Version 7.55</h2>
+<h3>April 2017</h3>
+<hr align="left">
+<p>This document provides
+information regarding the Run-time Environment Installer GUI for
+Sentinel LDK and Sentinel HASP, including supported operating systems,
+enhancements, known compatibility issue, and issues resolved.
+("Sentinel LDK" is the next generation of Sentinel HASP.)</p>
+<p>The following topics are discussed:<a name="topics"></a></p>
+<ul>
+<li><a href="#OS_support" style="text-decoration: none; ">Operating Systems Supported</a></li>
+<li><a href="#upgrading" style="text-decoration: none; ">Upgrading the Run-time Environment</a></li>
+  <li><a href="#installing" style="text-decoration: none; ">Installing the Run-time Environment</a></li>
+  <li><a href="#deviceGuard" style="text-decoration: none; ">Issues Related to Device Guard and Code Integrity Policies</a></li>
+  <li><a href="#fixes" style="text-decoration: none; ">Enhancements and Issues Resolved in This Release</a></li>
+  <li><a href="#history" style="text-decoration: none; ">Revision History</a></li>
+  <li><a href="#knownIssues" style="text-decoration: none; ">Known Issues - Run-time
+    Environment</a></li>
+</ul>
+<h2>Operating Systems Supported<a name="OS_support"></a></h2>
+<ul>
+  <li>Windows XP (X86) SP3</li>
+  <li> Windows XP (X64) SP2</li>
+  <li> Windows Vista SP2</li>
+  <li> Windows 7 SP1</li>
+  <li> Windows 8.1 SP1</li>
+  <li>Windows 10 Version 1607 </li>
+  <li> Windows Server 2003 SP2</li>
+  <li>Windows Server 2008 SP2</li>
+  <li> Windows Server 2008 R2 SP1</li>
+  <li> Windows Server 2012 R2</li>
+  <li>Windows Server 2016</li>
+  <li> Windows 7 SP1 Embedded
+    standard (x86)</li>
+</ul>
+<p>The operating system versions listed in this section were tested by Gemalto and verified to be fully compatible with Sentinel LDK. Older operating system versions are likely to be fully compatible as well, but are not guaranteed. For reasons of compatibility and security, Gemalto recommends that you always keep your operating system up to date with the latest fixes and service packs.</p>
+<p><a href="#topics" style="text-decoration: none; ">Back to Topics</a></p>
+<h2>Upgrading the Run-time
+  Environment<a name="upgrading"></a></h2>
+<p>When using the Installer GUI to
+  upgrade the Run-time Environment, ensure that:</p>
+<ul>
+  <li>No other Run-time
+    Environment Installer is active.</li>
+ 
+  <br>
+  <li>No other Run-time
+    Environment components are active. Although the installation program
+    terminates applications that are accessing the Run-time, it does not
+    terminate running services. For example, if the Sentinel License
+    Manager is running as a service, you must stop the service before
+    upgrading the Run-time Environment.</li>
+</ul>
+<p><a href="#topics" style="text-decoration: none; ">Back to Topics</a></p>
+<h2>Installing the Run-time
+  Environment<a name="installing"></a></h2>
+<ul>
+  <li>The Installer GUI detects
+the version of the operating system during Run-time Environment
+installation, before installing the relevant drivers.</li>
+ 
+  <br>
+  <li>By default, Windows Vista
+(and later) operating systems display a <b>User
+Account Control</b> message during
+driver installation. The user must click <b>Continue</b>
+to continue the installation. Alternatively, the user can change the
+default setting from the Control Panel of their operating system.</li>
+
+  <br>
+  <li>A log file of the
+installation process is written to <b>aksdrvsetup.log</b>
+in the Windows directory.</li>
+</ul>
+<p><a href="#topics" style="text-decoration: none; ">Back to Topics</a></p>
+<h2>Issues Related to Device Guard and Code Integrity Policies<a name="deviceGuard"></a></h2
+>
+<p>The traditional method until now to protect  against malicious application under Windows has been to trust the applications  unless they were blocked by an antivirus or other security solution. Device  Guard, available in Windows 10 Enterprise, implements a mode of operation in  which the operating system trusts only applications that are authorized by your  enterprise. You designate these trusted applications by creating <em>code  integrity policies</em>.</p>
+<p>You can maintain a whitelist of software that  is allowed to run (a configurable code integrity policy), rather than trying to  stay ahead of attackers by maintaining a constantly-updated list of &quot;signatures&quot;  of software that should be blocked. This approach uses the trust-nothing model  well known in mobile device operating systems.<br>
+  <br>
+  Only code that is verified by Code Integrity,  usually through the digital signature that you have identified as being from a  trusted signer, is allowed to run. This allows full control over allowed code  in both kernel and user mode.</p>
+<p>Code integrity contains two primary components:</p>
+<ul>
+  <li><span dir="LTR"> </span>kernel  mode code integrity (KMCI)</li>
+  <li><span dir="LTR"> </span>user  mode code integrity (UMCI)</li>
+</ul>
+<p>This section describes issues that arise and  the workarounds when machines at the end user site are enabled with Device  Guard, and the code integrity policy set to &ldquo;enforce&rdquo; mode.</p>
+<p><strong>Note:</strong> The procedures described in this document should be performed by an IT  professional who is familiar with Device Guard and code integrity policies.</p>
+<h3>Issue 1: Protected application does not  operate at the customer site</h3>
+<p>(LDK-17267) ) When you distribute  applications that are protected with SL keys, the customized vendor library (haspvlib_<em>vendorID</em>.*)  that are required for these applications are not signed. As a result, Device  Guard does not allow the software to operate at the customer site.</p>
+<p><strong>Workaround A:</strong></p>
+<p>This workaround must be performed at the customer site.</p>
+<p>Do the following to add an exception for the customized vendor library  file  in the code integrity policy:</p>
+<ol>
+  <li>Use Windows PowerShell in elevated mode to create a policy for the exception.</li>
+  <li>Use the Group Policy editor to deploy the policy file.</li>
+</ol>
+<p>Each of these procedures is described below. For additional details, go to:<a href="https://technet.microsoft.com/en-us/itpro/windows/keep-secure/deploy-code-integrity-policies-steps?f=255&MSPPError=-2147217396"> https://technet.microsoft.com/en-us/itpro/windows/keep-secure/deploy-code-integrity-policies-steps?f=255&MSPPError=-2147217396</a></p>
+<p><strong>To create the policy for the exception:</strong></p>
+<ol>
+  <li><span dir="LTR"> </span>Open  PowerShell in elevated mode.</li>
+  <li><span dir="LTR"> </span>Run  the command to create a policy (referred to below as P1) in audit mode. </li>
+  <li><span dir="LTR"> </span>Deploy  this policy. </li>
+  <li>Operate the protected application as you would normally.</li>
+  <li><span dir="LTR"> </span>Create  another policy (referred to as P2) that captures audit information from the  events log. <br>
+    <strong>Note:</strong> Before proceeding with the next step, review policy P2 carefully. This  policy contains information about all the binaries that were used in your  system while you operated the protected application. Any unwanted application  that was executed during this time is logged in the policy. If not removed, any  such application will be treated as a trusted binary.</li>
+  <li><span dir="LTR"> </span>Merge  policies P1 and P2. </li>
+  <li><span dir="LTR"> </span>Disable  audit mode. </li>
+  <li><span dir="LTR"> </span>Deploy  the merged policy.</li>
+</ol>
+<p><strong>To deploy the policy file:</strong></p>
+<ol>
+  <li><span dir="LTR"> </span>Open  the Group Policy editor  by running <STRONG>GPEdit.msc</STRONG>.</li>
+  <li><span dir="LTR"> </span>Navigate to: <STRONG>Computer Configuration\Administrative Templates\System\Device Guard</STRONG></li>
+  <li>Select <STRONG>Deploy Code Integrity Policy</STRONG>. Enable this setting by using the  path  to the relevant policy file created above.</li>
+</ol>
+<p><strong>Workaround B (not recommended):</strong></p>
+<p>This workaround must be performed at the customer site.</p>
+<p>Before deploying the code integrity policy, disable UMCI (user mode code integrity) mode.</p>
+<p>To accomplish this, run the following command in Windows PowerShell in elevated mode:<br>
+  <code>Set-RuleOption -FilePath &lt;Policy path&gt; -Option 0 -Delete</code></p>
+<h3>Issue 2: Vendor Tools fail to load</h3>
+<p>(SM-907) Sentinel LDK  Vendor Tools fail to load. An error message is displayed, stating that a DLL,  LIB, COM, or EXE file is not designed to run on Windows or that the DLL  contains an error.</p>
+<p>For example:</p>
+<p><img src="data:image/jpeg;base64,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" alt="Device Guard Error Message"/></p>
+<p><strong>Workaround A:</strong></p>
+<p>Do the following to add a policy for the Sentinel LDK  Vendor Tools  in the code integrity policy file:</p>
+<ol>
+  <li>Use Windows PowerShell in elevated mode to create a policy for the Vendor Tools.</li>
+  <li>Use the Group Policy editor to deploy the policy file.</li>
+</ol>
+<p>Each of these procedures is described below. For additional details, go to:<a href="https://technet.microsoft.com/en-us/itpro/windows/keep-secure/deploy-code-integrity-policies-steps?f=255&MSPPError=-2147217396"> https://technet.microsoft.com/en-us/itpro/windows/keep-secure/deploy-code-integrity-policies-steps?f=255&MSPPError=-2147217396</a></p>
+<p><strong>To create the policy for the Vendor Tools:</strong></p>
+<ol>
+  <li><span dir="LTR"> </span>Open  PowerShell in elevated mode.</li>
+  <li><span dir="LTR"> </span>Run  the command to create a policy (referred to below as P1) in audit mode. </li>
+  <li><span dir="LTR"> </span>Deploy  this policy. </li>
+  <li><span dir="LTR"> </span>Execute all of the Vendor Tools that  you will require at your site and perform all of the functions in these tools  that you will require. If you miss any required Vendor Tools or Vendor Tool  functions, the required entries will not be added in the new code integrity  policy, and these tools or functions will generate an error message when they  are eventually used.<span dir="LTR"> </span></li>
+  <li><span dir="LTR"> </span>Create  another policy (referred to as P2) that captures audit information from the  events log. <br>
+    <strong>Note:</strong> Before proceeding with the next step, review policy P2 carefully. This  policy contains information about all the binaries that were used in your  system while you operated the Vendor Tools. Any unwanted application  that was executed during this time is logged in the policy. If not removed, any  such application will be treated as a trusted binary.</li>
+  <li><span dir="LTR"> </span>Merge  policies P1 and P2. </li>
+  <li><span dir="LTR"> </span>Disable  audit mode. </li>
+  <li><span dir="LTR"> </span>Deploy  the merged policy.</li>
+</ol>
+<p><strong>To deploy the policy file:</strong></p>
+<ol>
+  <li><span dir="LTR"> </span>Open  the Group Policy editor  by running <STRONG>GPEdit.msc</STRONG>.</li>
+  <li><span dir="LTR"> </span>Navigate to: <STRONG>Computer Configuration\Administrative Templates\System\Device Guard</STRONG></li>
+  <li>Select <STRONG>Deploy Code Integrity Policy</STRONG>. Enable this setting by using the  path  to the relevant policy file created above.</li>
+</ol>
+<p><strong>Workaround B (not recommended):</strong></p>
+<p>Perform this workaround at your development site.</p>
+<p>Before deploying the code integrity policy, disable UMCI (user mode code integrity) mode.</p>
+<p>To accomplish this, run the following command in Windows PowerShell in elevated mode:<br>
+  <code>Set-RuleOption -FilePath &lt;Policy path&gt; -Option 0 -Delete</code></p>
+<p>No further actions are required.</p>
+<p><a href="#topics" style="text-decoration: none; ">Back to Topics</a></p>
+<h2>Enhancements and Issues Resolved in This Release<a name="fixes"></a></h2>
+<h3>Enhancements</h3>
+<table width="978" border="1">
+  <tbody>
+    <tr>
+      <th scope="col" width="86">Reference</th>
+      <th scope="col" width="876">Description</th>
+    </tr>
+    <tr>
+      <td>SM-4748</td>
+      <td><p>Sentinel Admin Control Center can now be used to configure the License Manager for the following additional considerations:</p>
+        <ul>
+          <li>Allow specific named users to access specific Batch Codes, protection keys (haspID), or Product IDs.</li>
+          <li> Use the &quot;*&quot; wildcard character for IP and hostname.</li>
+          <li> Use subnet mask notation (for example: 172.18.8.0/21) for IP addresses</li>
+        </ul>
+        <p>For more information, see &quot;Configuring User Settings&quot; in the Admin Control Center online help.</p></td>
+    </tr>
+  </tbody>
+</table>
+<h3>Issues Resolved</h3>
+<table width="978" border="1">
+  <tbody>
+    <tr>
+      <th scope="col" width="86">Reference</th>
+      <th scope="col" width="876">Description</th>
+    </tr>
+    <tr>
+      <td height="57"
+      >SM-4942</td>
+      <td><p>Various crash conditions in the License Manager that could be used for denial-of-service attacks or privilege-escalation attacks have been resolved.</p></td>
+    </tr>
+    <tr>
+      <td height="247"
+      >SM-7748</td>
+      <td><p>When a user issues a &quot;detach license&quot; request from a remote Admin Control Center, the user name cannot be included in request. As a result, User Restrictions (defined in ACC on the license server machine) that are based on the user name are handled as follows:</p>
+        <ul>
+          <LI>&ldquo;allow&rdquo; user restrictions that are based on a specific user name are       not applied because the user name is not available to the License Manager       on the license server. If a different restriction such as <code>deny=all@all</code> is       also specified, the detach request will be denied.</LI>
+        </ul>
+        <ul>
+          <LI>If any &ldquo;deny&rdquo; user restriction that is applicable for the request in all        respects other than username exists, that restriction is applied even if the user name specified in the       restriction does not match. For example: If the detach request was sent       from a machine with the hostname <STRONG>host123</STRONG>, and a user restriction has been specified <code>deny=skr@host123</code> on the license server machine, the detach request is denied even the user requesting the       detach has a different username.</LI>
+        </ul>
+        <p>Sentinel Admin Control Center online help has been updated to describe these limitations.</p></td>
+    </tr>
+  </tbody>
+</table>
+<p><a href="#topics" style="text-decoration: none; ">Back to Topics</a></p>
+<h2>Revision History<a name="history"></a></h2>
+<h3>Enhancements in Version 7.54</h3>
+<table width="978" border="1">
+  <tbody>
+    <tr>
+      <th scope="col" width="86">Reference</th>
+      <th scope="col" width="876">Description</th>
+    </tr>
+    <tr>
+      <td>SM-889</td>
+      <td>Run-time Environment is supported under Windows Server 2016.</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Issues Resolved in Version 7.54</h3>
+<table width="978" border="1">
+  <tbody>
+    <tr>
+      <th scope="col" width="86">Reference</th>
+      <th scope="col" width="876">Description</th>
+    </tr>
+    <tr>
+      <td
+      >SM-2090</td>
+      <td><p>Installation of a rebranded RTE would fail when the account name contains multi-byte characters (such as Japanese). The install log would contain an error similar to the following:</p>
+        <p><code>could not open C:\Users\<em>userName</em>\AppData\Local\Temp\EMSUrl.properties ../hhlinst.c,4659<br>
+          OPEN file C:\Users\<em>userName</em>\AppData\Local\Temp\EMSUrl.properties processing error. ../hhlinst.c,4660, </code></p></td>
+    </tr>
+    <tr>
+      <td>SM-2957</td>
+      <td><p> The decrypt function in the HASP4 API would give incorrect results after RTE 7.52 or 7.53 was installed.</p></td>
+    </tr>
+    <tr>
+      <td>SM-3767</td>
+      <td>After installation of RTE 7.53, hasplms was unreachable to remote clients. The RTE installer did not add the firewall rule to allow Sentinel License Manager Service.</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Issues Resolved  in Version 7.53</h3>
+<table width="978" border="1">
+  <tbody>
+    <tr>
+      <th scope="col" width="86">Reference</th>
+      <th scope="col" width="876">Description</th>
+    </tr>
+    <tr>
+      <td height="138">SM-1201</td>
+      <td><p>Given the following scenario:</p>
+        <ol>
+          <li>Obtain a C2V file for an SL Legacy key.</li>
+          <li>Prepare an update to upgrade the SL Legacy key to an SL AdminMode key in Sentinel License Generation API, but do not apply the update.</li>
+          <li>Prepare a second update  using the first update as the current state for the key.</li>
+          <li>Apply the second update to the key.</li>
+        </ol>
+        <p>The update would return a status of OK even though the update fails.</p></td>
+    </tr>
+    <tr>
+      <td height="167">SM-1549</td>
+      <td><p>Given the following scenario:</p>
+        <ol>
+          <li>Connect a Sentinel HL (HASP configuration)  key to a machine and generate a C2V file for the key.</li>
+          <li>Create an update in Sentinel License Generation API to upgrade the key to a Sentinel HL (Driverless configuration) key, but do not apply the update.</li>
+          <li>Prepare a second update to the key using the first update as the current state for the key.</li>
+          <li>Apply the second update to the key.</li>
+        </ol>
+        <p>The update would return a status of OK even though the update fails.</p></td>
+    </tr>
+  </tbody>
+</table>
+<h3>Enhancements in Version 7.52<a name="15786"></a></h3>
+<table border="1" width="983">
+  <tbody>
+    <tr>
+      <th scope="col" width="86">Reference</th>
+      <th scope="col" width="881">Description</th>
+    </tr>
+    <tr>
+      <td>LDK-15786</td>
+      <td><p>The Features page in Admin Control Center now displays the peak number of consumed seats per Feature. The peak number is based  on the current License Manager session. For each Feature, the peak number value is  displayed as a tool tip  for the seats value under the <strong>Logins</strong> column. This information enables end users and  organizations to determine if the number of seats purchased is suitable for  their needs.</p></td>
+    </tr>
+    <tr>
+      <td>SM-815</td>
+      <td><p>The Run-time Environment can now be installed under Windows 10 when Device Guard is enabled.</p></td>
+    </tr>
+  </tbody>
+</table>
+<p><a href="#topics" style="text-decoration: none; ">Back to Topics</a></p>
+<h3>Issues Resolved  in Version 7.52</h3>
+<table width="978" border="1">
+  <tbody>
+    <tr>
+      <th scope="col" width="86">Reference</th>
+      <th scope="col" width="876">Description</th>
+    </tr>
+    <tr>
+      <td>SM-498</td>
+      <td><p>A Sentinel HL (HASP configuration) key would not be accessible by the protected application under the following circumstances:</p>
+        <p>The following conditions exist:</p>
+        <ul>
+          <li>Windows 10 version 1607 is present on the machine.</li>
+          <li>The network is disabled.</li>
+          <li>The Run-time Environment is not  present on the machine.</li>
+        </ul>
+        <p>The following actions are performed:</p>
+        <ol>
+          <li>The HL key is connected to the machine and then disconnected.</li>
+          <li>The Run-time Environment  is installed on the machine.</li>
+          <li>The HL key is connected again to the machine.</li>
+        </ol>
+        <p>The HL key would not be accessible.</p></td>
+    </tr>
+    <tr>
+      <td>SM-504</td>
+      <td><p>When using RTE 7.51, a Stop error (BSoD) would occur when the protected application attempted to retrieve the serial number of the disk drive that uses Intel RAID drivers.</p></td>
+    </tr>
+    <tr>
+      <td>SM-528</td>
+      <td><p>Under certain circumstances, the uninstall of the Run-time Environment on a Windows 8 machine would fail.</p></td>
+    </tr>
+    <tr>
+      <td>SM-537</td>
+      <td><p>The uninstall of the Run-time Environment would not provide proper notification if it failed to remove all necessary files. The uninstall process now provides a detailed list of any files that it fails to remove and advises the user to remove the files manually.</p></td>
+    </tr>
+    <tr>
+      <td>SM-824</td>
+      <td><p>During the installation of a rebranded Run-time Environment using the -v flag (<code>haspdinst.exe -i -v</code>), an internal error would be displayed (message: &quot;An error occurred when the RTE installer attempted to unpack the file sm.cab&quot;). Note that the -v flag is not a documented option, and that the installation would succeed despite the error message.</p></td>
+    </tr>
+    <tr>
+      <td height="170">SM-830</td>
+      <td><p>Given the following circumstances.</p>
+        <ol>
+          <li>A machine is not connected to the network</li>
+          <li>Run-time Environment v.7.50 is installed on the machine.</li>
+          <li>The Run-time Environment is removed with a <strong>purge</strong> command.</li>
+          <li>You connect a Sentinel HL (HASP configuration) key to the machine.</li>
+        </ol>
+        <p>The Run-time Environment would be automatically reinstalled.</p>
+        <p>Now, the Run-time Environment is not installed under these circumstances.</p></td>
+    </tr>
+  </tbody>
+</table>
+<p><a href="#topics" style="text-decoration: none; ">Back to Topics</a></p>
+<h3>Issues Resolved  in Version 7.51</h3>
+<table width="978" border="1">
+  <tbody>
+    <tr>
+      <th scope="col" width="86">Reference</th>
+      <th scope="col" width="876">Description</th>
+    </tr>
+    <tr>
+      <td>LDK-13933</td>
+      <td>When installing Sentinel LDK Run-time Environment v7.41 or later under Windows 10 (x86), the file hlvdd.dll was not installed. As a result, the protected application would fail.</td>
+    </tr>
+    <tr>
+      <td>LDK-16215</td>
+      <td>Each time the end user would connect a Sentinel HL (Driverless  configuration) key to a different USB port on a Windows machine, the Driver  Software Installation message box would indicate that a restart was required.</td>
+    </tr>
+    <tr>
+      <td>LDK-16443</td>
+      <td><p>Given the following circumstances:</p>
+        <ul>
+          <li>A V2C file was applied to a new SL AdminMode license on a given machine.</li>
+          <li>The same V2C was applied a second time to the license.</li>
+        </ul>
+        <p>Instead of generating an error message and rejecting the update, the License Manager would generate the error message and then remove the original SL AdminMode license from the machine. (The license would be restored when the License Manager was restarted.)</p></td>
+    </tr>
+  </tbody>
+</table>
+<p><a href="#topics" style="text-decoration: none; ">Back to Topics</a></p>
+<h3>Issues Resolved  in Version 7.50</h3>
+<table border="1" width="978">
+  <tbody>
+    <tr>
+      <th scope="col" width="86">Reference</th>
+      <th scope="col" width="876">Description</th>
+    </tr>
+    <tr>
+      <td>LDK-12479</td>
+      <td><p>Given the following circumstances:</p>
+        <ul>
+          <li><span dir="LTR"> </span>A file type is registered as  &ldquo;protected&rdquo; using Version 1 data file protection.</li>
+       
+          <li><span dir="LTR"> </span>A file of the protected type is  saved from the protected application using &ldquo;Save as&rdquo;.</li>
+        </ul>
+      Under certain circumstances, the saved file was not  encrypted.</td>
+    </tr>
+    <tr>
+      <td>LDK-12860</td>
+      <td>When a fully-qualified  domain name (FQDN) was provided in the login scope using a character set outside the Windows code  page, the login would fail with error code 50 (Scope  Result Empty).</td>
+    </tr>
+    <tr>
+      <td>LDK-13136</td>
+      <td>Sentinel Licensing API  would identify a Max Micro key as a Max key under certain circumstances.</td>
+    </tr>
+    <tr>
+      <td>LDK-13455</td>
+      <td><p>Given the following circumstances:</p>
+        <ul>
+          <li><span dir="LTR"> </span>A license server machine and the  recipient machine are in different time zones</li>
+       
+          <li><span dir="LTR"> </span>A detachable license is  transferred online from the server to the recipient machine.</li>
+        </ul>
+      The detached license would expire earlier than  expected.</td>
+    </tr>
+    <tr>
+      <td>LDK-14274</td>
+      <td><p>Given the following circumstances:</p>
+        <ul>
+          <li><span dir="LTR"> </span>An SL AdminMode or SL Legacy  license is located on a physical machine.</li>
+        
+          <li><span dir="LTR"> </span>From a remote VM, hasp_get_info() is called to fetch values of the &quot;disabled&quot; and &quot;usable&quot; tags  for the SL license.</li>
+        </ul>
+      The  incorrect values disabled=true and usable= false were returned.</td>
+    </tr>
+    <tr>
+      <td>LDK-14280</td>
+      <td>HASP HL keys are not  recognized correctly by the License Manager when keys from two or more vendors  are connected to a given machine. </td>
+    </tr>
+    <tr>
+      <td>LDK-14805</td>
+      <td>The Run-time Environment  did not support RAID controllers that create symbolic links as \Device\RaidPort.</td>
+    </tr>
+    <tr>
+      <td>LDK-15306</td>
+      <td>On the Diagnostics page  of Admin Control Center, the <strong>Requests</strong> counter would count a request to  local licenses as a remote request.</td>
+    </tr>
+    <tr>
+      <td>LDK-15307</td>
+      <td><p>Given the following circumstances:</p>
+        <ol>
+          <li>SL  Legacy licenses from two different vendors were present on a machine.</li>
+       
+          <li>The  license from one of the vendors is removed.</li>
+       
+          <li>The  License Manager service is restarted.</li>
+        </ol>
+      The remaining SL Legacy license was no longer  visible in Admin Control Center.</td>
+    </tr>
+    <tr>
+      <td>LDK-15857</td>
+      <td><p>Given the following circumstances:</p>
+        <ol>
+          <li><span dir="LTR"> </span>RTE  version 6.60 or earlier is installed on a machine with no licenses.</li>
+       
+          <li><span dir="LTR"> </span>Retrieve  the fingerprint of the machine.</li>
+       
+          <li><span dir="LTR"> </span>Upgrade  the RTE to version 7.41</li>
+       
+          <li><span dir="LTR"> </span>Use  the retrieved fingerprint to generate an SL AdminMode license.</li>
+        
+          <li><span dir="LTR"> </span>Apply  the license with the upgraded RTE.</li>
+        </ol>
+      The license would be marked as &ldquo;cloned&rdquo;.</td>
+    </tr>
+    <tr>
+      <td>LDK-16113</td>
+      <td>When a V2C file to clear the &ldquo;cloned&rdquo; status of an  SL Legacy license was applied, The &ldquo;clear clone&rdquo; operation was not applied  correctly until the user restarted the machine.</td>
+    </tr>
+    <tr>
+      <td>LDK-16215</td>
+      <td>Driver software was reinstalled and the end user  was prompted to restart the machine each time an HL (Driverless configuration)  key was connected to a differed USB port on the machine.</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Issues Resolved  in Version 7.41</h3>
+<table border="1" width="983">
+  <tbody>
+    <tr>
+      <th scope="col" width="86">Reference</th>
+      <th scope="col" width="881">Description</th>
+    </tr>
+    <tr>
+      <td>LDK-12845</td>
+      <td>Installation of Sentinel Run-time Environment version 7.40 on a machine with an obsolete version (11.5.x) of Intel RAID drivers would cause a Stop error (BSoD).</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Enhancements in Revision 7.40</h3>
+<table border="1" width="983">
+  <tbody>
+    <tr>
+      <th scope="col" width="85">Reference</th>
+      <th scope="col" width="836">Description</th>
+    </tr>
+    <tr>
+      <td>LDK-6938</td>
+      <td> The Run-time Environment now supports Sentinel HL  Drive microSD keys.</td>
+    </tr>
+    <tr>
+      <td>LDK-8350</td>
+      <td>The diagnostic report in Admin Control  Center now provides additional information for driverless keys and updated  driver versions</td>
+    </tr>
+    <tr>
+      <td>LDK-10079</td>
+      <td>The diagnostic panel in Admin Control Center now  displays the version number for the Run-time Environment.</td>
+    </tr>
+    <tr>
+      <td>LDK-10107</td>
+      <td>The Admin Control Center log file now indicates the  version number for the Licensing API.</td>
+    </tr>
+    <tr>
+      <td>LDK-10279</td>
+      <td>The button in Admin Control Center for generating  C2V files is now blocked for HASP HL keys and Sentinel HL (HASP configuration)  keys.</td>
+    </tr>
+    <tr>
+      <td>LDK-11034</td>
+      <td>The Sentinel Keys page in Admin Control Center now  displays the capacity of attached Sentinel Drive microSD keys.</td>
+    </tr>
+    <tr>
+      <td>LDK-11335</td>
+      <td>Admin Control Center now displays the module name  (in addition to the Feature ID) for Sentinel Master keys and Sentinel Developer  keys.</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Issues Resolved  in Version 7.40</h3>
+<table border="1" width="983">
+  <tbody>
+    <tr>
+      <th scope="col" width="86">Reference</th>
+      <th scope="col" width="881">Description</th>
+    </tr>
+    <tr>
+      <td>LDK-7237</td>
+      <td>Under certain circumstances, Admin Control Center  would continue to show active sessions for an HL key after all sessions had  logged out of the key.</td>
+    </tr>
+    <tr>
+      <td>LDK-8866 </td>
+      <td>Under certain circumstances, if SL license information became corrupted, Sentinel LDK License Manager Service would crash instead of issuing an error message. As a result, it was not possible for the vendor to correct the situation by sending a license update.</td>
+    </tr>
+    <tr>
+      <td>LDK-9797 </td>
+      <td>The Run-time Environment did not provide a meaningful error message when a given License Manager ID was found on multiple machines in the same network. This situation is typically caused by cloning a VM. As a result, it was difficult to identify the source of the problem when the licenses on these machine were inaccessible. Now an appropriate error message is generated.</td>
+    </tr>
+    <tr>
+      <td>LDK-9948&nbsp; </td>
+      <td>Rehosting of an SL Legacy key to a different machine would fail with the return code HASP_CLONE_DETECTED.</td>
+    </tr>
+    <tr>
+      <td>LDK-10273</td>
+      <td> Admin Control Center would allow a  license to be detached even though the termination date for the detach was  invalid.</td>
+    </tr>
+    <tr>
+      <td>LDK-10564 </td>
+      <td>The Vendor ID for a Master key was not the same in Admin Control Center pages and in the Diagnostics Reports.</td>
+    </tr>
+    <tr>
+      <td height="35">LDK-10857 </td>
+      <td>When an iSCSI disk was connected to a Windows physical machine, the License Manager would regard the machine as a virtual machine.</td>
+    </tr>
+    <tr>
+      <td>LDK-11478 </td>
+      <td>After Run-time Environment v.7.32 was installed, running an application that was protected with Sentinel HASP Envelope (prior to Sentinel LDK 6.3) would cause a Stop error (BSoD).</td>
+    </tr>
+    <tr>
+      <td>LDK-11787 </td>
+      <td>Under certain circumstances, the Licensing API function hasp_get_info would always return a value of 0 as the value for  &lt;updateCounter&gt; for an SL license. Now the function returns the correct value for &lt;updateCounter&gt;.</td>
+    </tr>
+    <tr>
+      <td>LDK-11825</td>
+      <td>Admin Control Center was not able to  display an invalid HL key. Now such a key is visible in Admin Control Center  with an indication that the key is not valid.</td>
+    </tr>
+    <tr>
+      <td>LDK-12196</td>
+      <td>When an SL  key is installed on a machine with Run-time Environment 7.32 or 7.3, the  Run-time Environment would continually open additional handles.</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Enhancements in Version 7.32</h3>
+<table border="1" width="983">
+  <tbody>
+    <tr>
+      <th scope="col" width="85">Reference</th>
+      <th scope="col" width="836">Description</th>
+    </tr>
+    <tr>
+      <td>LDK-6934</td>
+      <td>Sentinel LDK Run-time Environment now supports the Sentinel HL Drive microSD key (patent pending). This key has been tested with the following microSD cards:
+        <ul>
+          <li>Sandisk: 16 GB, 64 GB</li>
+          <li>Transcend: 16 GB, 64 GB</li>
+          <li>Toshiba: 32 GB
+            <lip>
+          <li>Samsung: 64 GB</li>
+          <li>Kingston: 64 GB, 256 GB, 512 GB</li>
+        </ul></td>
+    </tr>
+    <tr>
+      <td>LDK-10090</td>
+      <td>Run-time Environment is now supported under Windows 10 Technical Preview Build 10041.</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Issues Resolved in Version 7.32</h3>
+<table border="1" width="983">
+  <tbody>
+    <tr>
+      <th scope="col" width="85">Reference</th>
+      <th scope="col" width="836">Description</th>
+    </tr>
+    <tr>
+      <td>LDK-9325 </td>
+      <td>Given the following circumstances:
+        <ul>
+          <li>An SL key contains a Feature that allows concurrency but does not allow virtual machines.</li>
+          <li>The SL key is installed on a physical machine.</li>
+        </ul>
+      When the SL key is displayed in Admin Control Center on a second physical machine, the Feature is shown as &quot;disabled&quot;. However, a protected application that includes that Feature operates correctly.</td>
+    </tr>
+    <tr>
+      <td>LDK-8862 </td>
+      <td>When attempting to access a remote License Manager, Sentinel Admin API would return the incorrect error code SNTL_ADMIN_LM_NOT_FOUND (6002).</td>
+    </tr>
+    <tr>
+      <td height="215">LDK-7237 </td>
+      <td>Given the following circumstances:
+        <ol>
+          <li>A license with concurrency is installed on a Sentinel protection key. The count criteria is &quot;Per Login&quot;.</li>
+          <li>Protected applications that consume seats from the license are started.</li>
+          <li>While the applications are active, the license is updated to change the count criteria (for example, from &quot;Per Login&quot; to &quot;Per Process&quot;).</li>
+          <li>One or more protected applications are closed.</li>
+        </ol>
+        The Login count for the license would no longer match the number of actual applications active.<br><br>
+      As part of the resolution for this issue, when the count criteria for a network license is modified, all active sessions are automatically terminated.</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Enhancements in Version 6.65</h3>
+<table border="1" width="983">
+  <tbody>
+    <tr>
+      <th scope="col" width="85">Reference</th>
+      <th scope="col" width="836">Description</th>
+    </tr>
+    <tr>
+      <td>LDK-4468</td>
+      <td>The template for customizing entries for the Access log in  Sentinel License Manager has been enhanced.
+        <ul>
+          <li><span dir="LTR"> </span>A new log element  (functionparams2) is available.</li>
+          <li><span dir="LTR"> </span>Tags for special characters  that could not be used in the template until now are provided.</li>
+          <li><span dir="LTR"> </span>Existing elements  (sessioncount, logincount, loginlimit) that did not provide reliable results  have been corrected.</li>
+          <li><span dir="LTR"> </span>The following events are  now logged correctly: session timeout, orphaned session logout, manual  disconnect, AdminAPI disconnect.</li>
+        </ul>
+        In addition, the template is now used for log entries  generated by Embedded License Managers and External License Managers.<br><br>
+        For  information on the log template, see the Edit Log Parameters screen and related  help screen in Admin Control Center. (Click the Edit Log Parameters button from  the Configuration - Basic Settings screen.)</td>
+    </tr>
+    <tr>
+      <td>LDK-735</td>
+      <td>Admin Control Center now enables the user to generate a C2V  file without the requirement of installing the RUS utility. This is supported  for Windows, Mac and Linux platforms. The following limitations apply:
+        <ul>
+          <li><span dir="LTR"> </span>HL Basic keys are not  supported.<span dir="LTR"> </span></li>
+          <li>C2V  files fetched from HASP HL and Sentinel HL (HASP Configuration) keys will not work with  Business Studio.</li>
+        </ul>
+The C2V file can be  generated for locally-connected Sentinel HL, HASP HL, and SL AdminMode keys.</td>
+    </tr>
+  </tbody>
+</table>
+<h3><strong>Issues Resolved in</strong>&nbsp;Version 6.65</h3>
+<table border="1" width="983">
+  <tbody>
+    <tr>
+      <th scope="col" width="85">Reference</th>
+      <th scope="col" width="836">Description</th>
+    </tr>
+    <tr>
+      <td>LDK-7084</td>
+      <td>The hasp_get_info() function in the Licensing API did not return consistent results for localhost when no IP address set in etc\hosts file for localhost. The function would return either localhost(127.0.0.1) or IPv4. To resolve this issue, the Licensing API must be upgraded to version 7.3 or later and the Run-time Environment must be upgraded to version 6.65 or later.</td>
+    </tr>
+    <tr>
+      <td>LDK-5710</td>
+      <td>When the real-time clock battery in a Sentinel HL  (Driverless configuration) keys is exhausted, the error code returned by the  hasp_login or hasp_login_scope function was HASP_INT_ERR instead of HASP_NO_BATTERY_POWER.</td>
+    </tr>
+    <tr>
+      <td>LDK-5390</td>
+      <td>If hasplms.exe is locked at the time the user attempts to upgrade the Run-time Environment, a misleading error message was displayed. The error message now provides an appropriate description of the issue.</td>
+    </tr>
+    <tr>
+      <td>LDK-8895</td>
+      <td>When an activated SL Legacy license is installed on a machine that contains Products that have  clone protection disabled, and a user then attempts to detach a license, error 64 (clone detected) was generated. Now a license can be successfully detached.</td>
+    </tr>
+    <tr>
+      <td>LDK-8936</td>
+      <td>Installation of certain third party tools would cause the removal of a symbolic link from Hardlock drivers. As a result,  HL keys would become inaccessible.</td>
+    </tr>
+  </tbody>
+</table>
+<p><a href="#topics" style="text-decoration: none; ">Back to Topics</a></p>
+<h2>Known Issues - Run-time
+Environment<a name="knownIssues"></a></h2>
+<table border="1" height="666" width="988">
+  <tbody>
+    <tr>
+      <th scope="col" width="90">Reference</th>
+      <th scope="col" width="882">Description</th>
+    </tr>
+    <tr>
+      <td>12506</td>
+      <td><p>Sentinel LDK
+        communicates via TCP and UDP on port 1947. This port is IANA-registered
+        exclusively for this purpose. At the end user site, the firewall must
+        be configured so that communication via this port is not blocked.</p></td>
+    </tr>
+    <tr>
+      <td>180256</td>
+      <td><p>When a computer names
+        contains UTF-16 characters, Admin Control Center displays the short
+        name for the computer (similar to Windows Explorer). Similarly, the
+        sntl_admin_get function in Admin API returns the short name.</p></td>
+    </tr>
+    <tr>
+      <td>182646</td>
+      <td><p>After Windows 7 is
+        upgraded to Windows 8, the user is not able to use existing SL licenses
+        or to install new SL licenses.</p>
+        <p><b>Workaround:</b> After you upgrade from Windows 7 to Windows 8, reinstall the Run-time
+          Environment.</p></td>
+    </tr>
+    <tr>
+      <td>LDK-2471</td>
+      <td><p>Sentinel Licensing API:
+        On a computer with the Nvidia chip set GeForce 7025/nForce 630a, and
+        where the CPU is AMD Athlon 64 X2, the hasp_read and hasp_encrypt
+        functions may fail with error 39, HASP_BROKEN_SESSION. This problem
+        only exists with HASP HL keys with Firmware version 3.25.</p>
+        <p><strong>Workaround 1</strong>:
+          On the computer described above, when error 39 is returned, call the
+          hasp_read or hasp_encrypt function again. It is not necessary to call
+          hasp_login again.</p>
+        <p><strong>Workaround 2</strong>:
+          Use Sentinel HL keys with Firmware version 4.2x.</p></td>
+    </tr>
+    <tr>
+      <td>LDK-8480</td>
+      <td><p>With some new USB chipsets, it is possible that the API hasp_update() call, used to update the firmware of Sentinel HL keys to version 3.25, will generate the HASP_BROKEN_SESSION return code, even if the firmware is correctly updated. (This issue does not occur with Sentinel HL Driverless keys with firmware version 4.x.)</p>
+        <p><strong>Workaround:</strong> Install the latest Run-time Environment. The automatic firmware update feature of the License Manager will automatically update the firmware of the key the first time that the key is connected, without the need to call hasp_update().</p></td>
+    </tr>
+    <tr>
+      <td>LDK-11418</td>
+      <td><p>For a Java 7 or Java 8 application that is protected with Envelope, the end user must use the following flag when launching the protected application:</p>
+        <UL type="square">
+          <LI>For Java 7: Specify -usesplitverifier</LI>
+          <LI>For Java 8: Specify -noverify</LI>
+        </UL>
+        <p>If the appropriate flag is not specified, the application may throw java.verifyerror when launched.</p></td>
+    </tr>
+    <tr>
+      <td>LDK-12145</td>
+      <td><p>When a data file is protected with Version 2 data protection mode for Android platforms: If, for any reason (for example, no license was found), the protected application is not able to decrypt the protected data file, no error message is generated to explain why the file cannot be opened.</p></td>
+    </tr>
+    <tr>
+      <td height="61">LDK-15786</td>
+      <td><p>The enhancement described in <a href="#15786" style="text-decoration: none; ">LDK-15786 above</a> is not documented in the online help for Admin Control Center. </p>
+        <p><strong>Workaround:</strong> The necessary information appears in the description of the enhancement.</p></td>
+    </tr>
+    <tr>
+      <td height="61">LDK-17267</td>
+      <td><p>The License Manager fails to load vlibs under Windows 10 when Device  Guide is enabled and the Code Integrity policy is set to &ldquo;enforce&rdquo;. For more information, see <a href="#deviceGuard" style="text-decoration: none; ">Issues Related to Device Guard and Code Integrity Policies</a>.</p></td>
+    </tr>
+    <tr>
+      <td height="63">SM-513</td>
+      <td><p>Under Windows 10, a physical machine is detected as a virtual machine when only <strong>Hyper-V  Hypervisor</strong> is enabled.</p>
+        <p> <strong>Workaround:</strong> Enable other Hyper-V components (<strong>Hyper-V Services</strong>).</p></td>
+    </tr>
+    <tr>
+      <td height="70">SM-907</td>
+      <td><p>Sentinel LDK Vendor Tools fail to load under Windows 10 when Device  Guide is enabled and the Code Integrity policy is set to &quot;enforce&quot;. An error message is displayed regarding a  certain DLL, stating that the DLL is not designed to run on Windows or that the  DLL contains an error. For more information, see <a href="#deviceGuard" style="text-decoration: none; ">Issues Related to Device Guard and Code Integrity Policies</a>.</p></td>
+    </tr>
+    <tr>
+      <td height="61">SM-1201</td>
+      <td><p>Under certain circumstances, when updates are applied in the incorrect  sequence for an SL Legacy key, an incorrect status is returned.</p>
+        <p><strong>Workaround:</strong> A CIR will be issues to resolve this issue.</p></td>
+    </tr>
+    <tr>
+      <td height="167">LDK-17302<br>
+        LDK-13953<br>
+        LDK-14971</td>
+      <td><p>Given the following circumstances at a customer site:</p>
+        <ol>
+          <li> One machine has Run-time Environment version 7.51.</li>
+          <li> A second machine has a version of Run-time Environment that is earlier than 7.51.</li>
+          <li> The customer performs rehost of a license repeatedly between the two machines.</li>
+          <li> An update is applied to the license on either of these machines.</li>
+        </ol>
+        <p>A rehost operation  sometimes fails with the message HASP_REHOST_ALREADY_APPLIED.</p>
+        <p><strong>Workaround:</strong> Obtain a new SL license from the software vendor for the protected application on the target machine. Before attempting any additional rehost procedure, install the latest Run-time Environment on both machines.</p></td>
+    </tr>
+    <tr>
+      <td height="88">SM-2895<br>
+        SM-2957</td>
+      <td><p>HASP4 applications protected with Sentinel LDK Envelope do not run with Run-time Environment 7.52 and 7.53</p>
+        <p><strong>Workaround</strong>: Use Run-time Environment  7.50 or earlier to continue using HASP4 applications  protected with Sentinel LDK Envelope. <br>
+          This issue will be resolved in the next release.</p></td>
+    </tr>
+  </tbody>
+</table>
+<p><a href="#topics" style="text-decoration: none; ">Back to Topics</a></p>
+<p><font color="#000000" face="Palatino Linotype">&copy; Gemalto 2017. All rights reserved.  Gemalto, the Gemalto logo, are trademarks and service marks of Gemalto and are  registered in certain countries.<br>
+</font></p>
+<div align="right"><font size="-1">DocID 118 Revision 1704-1</font></div>
+</body>
+</html>
